@@ -1,0 +1,6 @@
+.conteudo { transition: opacity 0.15s; }
+.carregando { opacity: 0.55; }
+.numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px 24px; margin: 0 0 20px; }
+dt { font-size: 13px; color: var(--tinta-2); }
+dd { margin: 2px 0 0; font-size: 26px; font-weight: 600; letter-spacing: -0.01em; }
+dd small { font-size: 14px; font-weight: 400; color: var(--tinta-2); }

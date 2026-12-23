@@ -1,0 +1,4 @@
+{
+  "/api": { "target": "http://localhost:8090" },
+  "/mfe": { "target": "http://127.0.0.1:4301" }
+}

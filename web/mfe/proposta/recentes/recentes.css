@@ -1,0 +1,8 @@
+:host { display: block; }
+.rolagem { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--linha); text-align: left; white-space: nowrap; }
+th { font-weight: 400; font-size: 13px; color: var(--tinta-2); }
+.n { text-align: right; font-variant-numeric: tabular-nums; }
+.vazio { color: var(--tinta-2); margin: 8px 0 0; }
+.erro { color: var(--critico-texto); margin: 8px 0 0; }

@@ -1,0 +1,21 @@
+:host { display: block; }
+.sub { margin: 2px 0 16px; font-size: 13px; color: var(--tinta-2); }
+.area { position: relative; }
+svg { display: block; overflow: visible; touch-action: pan-y; }
+path { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+circle { stroke: var(--superficie); stroke-width: 2; }
+.grade { stroke: var(--linha); }
+.grade.base, .mira { stroke: var(--linha-forte); }
+.eixo { fill: var(--tinta-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.legenda { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 12px; padding: 0; list-style: none; font-size: 13px; }
+i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 7px; vertical-align: middle; }
+.dica { position: absolute; top: 8px; margin-left: 12px; display: grid; gap: 3px; padding: 9px 12px; border-radius: 6px; background: var(--superficie); box-shadow: 0 0 0 1px var(--linha-forte), 0 6px 18px rgb(0 0 0 / 0.12); font-size: 13px; white-space: nowrap; pointer-events: none; }
+.dica.esquerda { margin-left: -12px; transform: translateX(-100%); }
+details { margin-top: 12px; font-size: 13px; }
+summary { width: fit-content; cursor: pointer; color: var(--tinta-2); }
+.rolagem { overflow-x: auto; margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--linha); text-align: right; white-space: nowrap; font-weight: 400; }
+th:first-child { text-align: left; }
+thead th { color: var(--tinta-2); }
+tfoot * { font-weight: 600; }

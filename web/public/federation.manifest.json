@@ -1,0 +1,8 @@
+{
+  "painel": "/mfe/painel/remoteEntry.json",
+  "filtros": "/mfe/filtros/remoteEntry.json",
+  "grafico": "/mfe/grafico/remoteEntry.json",
+  "proposta": "/mfe/proposta/remoteEntry.json",
+  "formulario": "/mfe/formulario/remoteEntry.json",
+  "recentes": "/mfe/recentes/remoteEntry.json"
+}

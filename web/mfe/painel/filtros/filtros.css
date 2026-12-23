@@ -1,0 +1,4 @@
+:host { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-bottom: 20px; }
+label { display: grid; gap: 4px; min-width: 116px; padding: 4px 6px; margin: -4px -6px; border-radius: 6px; transition: background 0.6s; }
+label.realce { background: var(--realce); transition: none; }
+span { font-size: 12px; color: var(--tinta-2); }

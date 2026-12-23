@@ -1,0 +1,11 @@
+:host { display: block; }
+.campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 40px; }
+.campo { display: grid; gap: 4px; align-content: start; padding: 8px 10px; margin: 0 -10px; border-radius: 6px; transition: background 0.3s; }
+.campo.largo { grid-column: 1 / -1; }
+.campo.realce { background: var(--realce); }
+label { font-size: 13px; }
+small { min-height: 18px; font-size: 12px; color: var(--tinta-2); }
+.erro { color: var(--critico-texto); }
+[aria-invalid='true'] { border-color: var(--critico); }
+.rodape { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+.rodape p { margin: 0 0 0 6px; }

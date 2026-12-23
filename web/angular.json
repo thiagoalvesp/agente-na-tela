@@ -1,0 +1,286 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "npm",
+    "analytics": false
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "web": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "tsConfig": "tsconfig.federation.json"
+          },
+          "configurations": {
+            "production": {
+              "target": "web:esbuild:production"
+            },
+            "development": {
+              "target": "web:esbuild:development",
+              "dev": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "web:serve-original:development",
+            "tsConfig": "tsconfig.federation.json",
+            "rebuildDelay": 500,
+            "dev": true,
+            "devServer": true,
+            "port": 0
+          }
+        },
+        "esbuild": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "tsConfig": "tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
+            ],
+            "styles": [
+              "src/styles.css"
+            ],
+            "polyfills": [
+              "es-module-shims"
+            ],
+            "outputPath": {
+              "base": "dist/web",
+              "browser": ""
+            }
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve-original": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "development": {
+              "buildTarget": "web:esbuild:development"
+            }
+          },
+          "defaultConfiguration": "development",
+          "options": {
+            "proxyConfig": "proxy.conf.json",
+            "port": 4300
+          }
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "buildTarget": "web:esbuild:development"
+          }
+        }
+      }
+    },
+    "painel": {
+      "projectType": "application",
+      "root": "mfe/painel",
+      "sourceRoot": "mfe/painel",
+      "architect": {
+        "build": {
+          "builder": "@angular-architects/native-federation:remote",
+          "options": {
+            "tsConfig": "mfe/painel/tsconfig.json",
+            "outputPath": {
+              "base": "dist/mfe/painel",
+              "browser": ""
+            }
+          },
+          "configurations": {
+            "production": {
+              "optimization": true,
+              "sourceMap": false
+            },
+            "development": {
+              "dev": true,
+              "optimization": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        }
+      }
+    },
+    "filtros": {
+      "projectType": "application",
+      "root": "mfe/painel/filtros",
+      "sourceRoot": "mfe/painel/filtros",
+      "architect": {
+        "build": {
+          "builder": "@angular-architects/native-federation:remote",
+          "options": {
+            "tsConfig": "mfe/painel/filtros/tsconfig.json",
+            "outputPath": {
+              "base": "dist/mfe/filtros",
+              "browser": ""
+            }
+          },
+          "configurations": {
+            "production": {
+              "optimization": true,
+              "sourceMap": false
+            },
+            "development": {
+              "dev": true,
+              "optimization": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        }
+      }
+    },
+    "grafico": {
+      "projectType": "application",
+      "root": "mfe/painel/grafico",
+      "sourceRoot": "mfe/painel/grafico",
+      "architect": {
+        "build": {
+          "builder": "@angular-architects/native-federation:remote",
+          "options": {
+            "tsConfig": "mfe/painel/grafico/tsconfig.json",
+            "outputPath": {
+              "base": "dist/mfe/grafico",
+              "browser": ""
+            }
+          },
+          "configurations": {
+            "production": {
+              "optimization": true,
+              "sourceMap": false
+            },
+            "development": {
+              "dev": true,
+              "optimization": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        }
+      }
+    },
+    "proposta": {
+      "projectType": "application",
+      "root": "mfe/proposta",
+      "sourceRoot": "mfe/proposta",
+      "architect": {
+        "build": {
+          "builder": "@angular-architects/native-federation:remote",
+          "options": {
+            "tsConfig": "mfe/proposta/tsconfig.json",
+            "outputPath": {
+              "base": "dist/mfe/proposta",
+              "browser": ""
+            }
+          },
+          "configurations": {
+            "production": {
+              "optimization": true,
+              "sourceMap": false
+            },
+            "development": {
+              "dev": true,
+              "optimization": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        }
+      }
+    },
+    "formulario": {
+      "projectType": "application",
+      "root": "mfe/proposta/formulario",
+      "sourceRoot": "mfe/proposta/formulario",
+      "architect": {
+        "build": {
+          "builder": "@angular-architects/native-federation:remote",
+          "options": {
+            "tsConfig": "mfe/proposta/formulario/tsconfig.json",
+            "outputPath": {
+              "base": "dist/mfe/formulario",
+              "browser": ""
+            }
+          },
+          "configurations": {
+            "production": {
+              "optimization": true,
+              "sourceMap": false
+            },
+            "development": {
+              "dev": true,
+              "optimization": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        }
+      }
+    },
+    "recentes": {
+      "projectType": "application",
+      "root": "mfe/proposta/recentes",
+      "sourceRoot": "mfe/proposta/recentes",
+      "architect": {
+        "build": {
+          "builder": "@angular-architects/native-federation:remote",
+          "options": {
+            "tsConfig": "mfe/proposta/recentes/tsconfig.json",
+            "outputPath": {
+              "base": "dist/mfe/recentes",
+              "browser": ""
+            }
+          },
+          "configurations": {
+            "production": {
+              "optimization": true,
+              "sourceMap": false
+            },
+            "development": {
+              "dev": true,
+              "optimization": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        }
+      }
+    }
+  }
+}

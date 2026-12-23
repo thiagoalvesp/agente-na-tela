@@ -1,0 +1,54 @@
+:root {
+  color-scheme: light;
+  --superficie: #ffffff;
+  --plano: #f5f6f4;
+  --tinta: #191919;
+  --tinta-2: #666666;
+  --linha: #e7e7e7;
+  --linha-forte: #c2c2c2;
+  --marca: #14483f;
+  --sobre-marca: #ffffff;
+  --realce: #fff0b8; /* marca-texto: tudo o que o assistente mudou */
+  --critico: #dc3c3d;
+  --critico-texto: #b3262a;
+  --serie-1: #257de0;
+  --serie-2: #f47230;
+  --serie-3: #00b894;
+  --serie-4: #f2a600;
+  --serie-5: #ee7fac;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --superficie: #191919;
+    --plano: #0f100f;
+    --tinta: #efefef;
+    --tinta-2: #9c9c9c;
+    --linha: #303030;
+    --linha-forte: #474747;
+    --marca: #8fd3c3;
+    --sobre-marca: #0b2a24;
+    --realce: #4a3d0c;
+    --critico-texto: #f08a8b;
+    --serie-1: #338ced;
+    --serie-2: #e76624;
+    --serie-3: #00a888;
+    --serie-4: #d28e05;
+    --serie-5: #e24d8b;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--plano); color: var(--tinta); font: 15px/1.45 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+h2 { margin: 0; font-size: 16px; font-weight: 600; }
+button, input, select, textarea { font: inherit; color: inherit; background: var(--superficie); border: 1px solid var(--linha-forte); border-radius: 6px; }
+input, select, textarea { width: 100%; min-height: 38px; padding: 7px 10px; }
+button { min-height: 38px; padding: 7px 14px; cursor: pointer; white-space: nowrap; }
+button:hover { border-color: var(--tinta-2); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.principal { background: var(--marca); border-color: var(--marca); color: var(--sobre-marca); }
+button.discreto { border: 0; padding: 6px 0; color: var(--tinta-2); }
+:focus-visible { outline: 2px solid var(--marca); outline-offset: 2px; }
+mfe-parte { display: block; }
+.cartao { padding: 20px; background: var(--superficie); border: 1px solid var(--linha); border-radius: 10px; }
+.aviso { margin: 0 0 16px; padding: 9px 12px; border-left: 3px solid var(--critico); background: var(--superficie); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -1,0 +1,79 @@
+name: poc-agente
+
+x-aws: &aws
+  AWS_ENDPOINT_URL: http://emulador:4566
+  AWS_REGION: us-east-1
+  AWS_DEFAULT_REGION: us-east-1
+  AWS_ACCESS_KEY_ID: test
+  AWS_SECRET_ACCESS_KEY: test
+
+services:
+  emulador:
+    image: floci/floci:2.7.0
+    environment:
+      FLOCI_STORAGE_MODE: hybrid
+      FLOCI_SERVICES_UI_ENABLED: "false"
+    volumes:
+      - emulador:/app/data
+    ports:
+      - "127.0.0.1:${PORTA_AWS:-4566}:4566"
+
+  # Cria bucket, tabelas e API Gateway no emulador com os módulos usados na AWS, e sai.
+  infra:
+    image: hashicorp/terraform:1.14
+    working_dir: /infra/envs/local
+    environment:
+      TF_DATA_DIR: /tf/data
+      TF_IN_AUTOMATION: "1"
+      TF_VAR_endpoint: http://emulador:4566
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        terraform init -input=false -lockfile=readonly -backend-config=path=/tf/terraform.tfstate
+        terraform apply -input=false -auto-approve
+    volumes:
+      - ./infra:/infra:ro
+      - terraform:/tf
+    depends_on:
+      emulador:
+        condition: service_healthy
+
+  agente:
+    build: ./agent
+    environment:
+      <<: *aws
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:?defina OPENROUTER_API_KEY no arquivo .env}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-anthropic/claude-haiku-5.5}
+      TABELA_CONVERSAS: poc-agente-conversas
+    depends_on:
+      infra:
+        condition: service_completed_successfully
+
+  api:
+    build: ./api
+    environment:
+      <<: *aws
+      S3_PATH_STYLE: "true"
+      AGENTE_URL: http://agente:8000
+      BUCKET_DADOS: poc-agente-dados
+      CHAVE_VENDAS: dados/vendas.csv
+      TABELA_PROPOSTAS: poc-agente-propostas
+    ports:
+      - "127.0.0.1:${PORTA_API:-8090}:8080" # só para `ng serve` fora do Docker
+    depends_on:
+      infra:
+        condition: service_completed_successfully
+
+  web:
+    build: ./web
+    ports:
+      - "127.0.0.1:${PORTA_WEB:-4200}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+      agente:
+        condition: service_healthy
+
+volumes:
+  emulador:
+  terraform:
