@@ -98,6 +98,8 @@ sequenceDiagram
 - **A tela é a fonte dos números.** O agente é instruído a usar só o que está nela, e a dizer quando o dado não existe.
 - **O servidor valida tudo de novo.** Nem o navegador nem o agente são confiáveis para gravar dados.
 
+O passo a passo, classe por classe, está em [docs/fluxo.md](docs/fluxo.md).
+
 ## Arquitetura
 
 ```mermaid
@@ -157,6 +159,7 @@ Se um deles não carregar, os outros seguem funcionando, e o agente avisa que aq
 | Guia | Para quê |
 |---|---|
 | [Arquitetura](docs/arquitetura.md) | Entender o caminho de um pedido, o contrato do chat e as decisões |
+| [O fluxo no código](docs/fluxo.md) | Seguir um pedido do clique à resposta, classe por classe |
 | [Microfrontends](docs/microfrontends.md) | Ver como o contexto passa entre os MFEs e criar um novo |
 | [Desenvolvimento](docs/desenvolvimento.md) | Rodar os testes, editar com recarga automática e trocar o modelo |
 | [Publicar na AWS](docs/aws.md) | Subir, atualizar e remover o ambiente na nuvem |

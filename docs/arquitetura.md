@@ -19,6 +19,8 @@
 5. O navegador executa a ação na tela real e envia o resultado com um retrato novo. O agente retoma do ponto em que parou.
 6. Quando não há mais ações, a resposta aparece no chat aos poucos.
 
+O mesmo caminho, classe por classe, está em [O fluxo no código](fluxo.md).
+
 ## O contrato do chat
 
 O navegador envia tudo para `POST /api/chat`:
